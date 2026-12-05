@@ -10,7 +10,7 @@ DEPDIR			= deps
 
 SRCS = main.cpp
 
-HEADERS = whatever.hpp
+HEADERS = Whatever.hpp
 
 OBJS			= $(SRCS:%.cpp=$(OBJDIR)/%.o)
 DEPS			= $(OBJS:%.o=$(DEPDIR)/%.d)
