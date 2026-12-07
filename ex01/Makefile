@@ -1,26 +1,25 @@
-NAME			=  Iter
+NAME			= Iter
 
 CC				= c++
 CFLAGS			= -Wall -Wextra -Werror -g -std=c++98
+INCLUDE			= -I.
 DEPFLAGS		= -MMD -MF $(DEPDIR)/$*.d
 
-SRCDIR			= src
 OBJDIR			= obj
 DEPDIR			= deps
 
-SRCS = main.cpp
+SRCS			= main.cpp
 
-HEADERS =  Iter.hpp
+HEADERS			= Iter.hpp
 
 OBJS			= $(SRCS:%.cpp=$(OBJDIR)/%.o)
-DEPS			= $(OBJS:%.o=$(DEPDIR)/%.d)
+DEPS			= $(SRCS:%.cpp=$(DEPDIR)/%.d)
 
 all: dir $(NAME)
 
 $(NAME): Makefile $(OBJS)
 	@$(CC) $(CFLAGS) $(OBJS) -o $@
-	@echo "\033[1;33mCPP07 EX01 [✔]\033[0m"
-
+	@printf "\033[1;33mCPP07 EX01 [✔]\033[0m\n"
 
 $(OBJDIR)/%.o: %.cpp $(HEADERS) Makefile
 	@mkdir -p $(dir $@) $(dir $(DEPDIR)/$*.d)
@@ -31,7 +30,7 @@ dir:
 
 clean:
 	@rm -rf $(OBJDIR) $(DEPDIR)
-	@echo "\033[1;33mCHAUU\033[0m"
+	@printf "\033[1;33mCHAUU\033[0m\n"
 
 fclean: clean
 	@rm -f $(NAME)
